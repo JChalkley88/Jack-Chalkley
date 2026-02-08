@@ -815,6 +815,33 @@
         }
     });
 
+    // ── Touch / Swipe Controls (Mobile) ──────────────────────
+    let touchStartX = 0, touchStartY = 0;
+    canvas.addEventListener("touchstart", (e) => {
+        const touch = e.touches[0];
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+        e.preventDefault();
+    }, { passive: false });
+
+    canvas.addEventListener("touchmove", (e) => {
+        e.preventDefault();
+    }, { passive: false });
+
+    canvas.addEventListener("touchend", (e) => {
+        const touch = e.changedTouches[0];
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
+        const minSwipe = 20;
+        if (Math.abs(dx) < minSwipe && Math.abs(dy) < minSwipe) return;
+        if (Math.abs(dx) > Math.abs(dy)) {
+            pacman.nextDir = dx > 0 ? Direction.RIGHT : Direction.LEFT;
+        } else {
+            pacman.nextDir = dy > 0 ? Direction.DOWN : Direction.UP;
+        }
+        e.preventDefault();
+    }, { passive: false });
+
     // ── Start / Restart ───────────────────────────────────────
     document.getElementById("start-btn").addEventListener("click", () => {
         overlay.classList.remove("visible");
