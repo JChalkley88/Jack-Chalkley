@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAC-MAN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="header">
+            <div id="score-display">
+                <span class="label">SCORE</span>
+                <span id="score">0</span>
+            </div>
+            <div id="high-score-display">
+                <span class="label">HIGH SCORE</span>
+                <span id="high-score">0</span>
+            </div>
+            <div id="lives-display">
+                <span class="label">LIVES</span>
+                <span id="lives"></span>
+            </div>
+        </div>
+        <canvas id="game-canvas"></canvas>
+        <div id="level-display">LEVEL <span id="level">1</span></div>
+        <div id="overlay" class="visible">
+            <div id="overlay-content">
+                <h1>PAC-MAN</h1>
+                <p>Use Arrow Keys or WASD to move</p>
+                <button id="start-btn">START GAME</button>
+                <p class="hint">Eat all dots to advance. Eat power pellets to hunt ghosts!</p>
+            </div>
+        </div>
+        <div id="game-over-overlay">
+            <div id="game-over-content">
+                <h1>GAME OVER</h1>
+                <p>Final Score: <span id="final-score">0</span></p>
+                <button id="restart-btn">PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
